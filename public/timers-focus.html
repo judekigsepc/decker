@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1d100c">
+  <title>Terracotta Desk — Timers &amp; Focus</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/productivity.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-row"><div class="brand-mark" aria-hidden="true">T</div><span class="brand-name">Terracotta</span><span id="sidebar-status-dot" class="status-dot" title="Connecting"></span></div>
+        <nav class="nav-groups" aria-label="Dashboard navigation">
+          <div class="nav-label">CONSOLE</div>
+          <a class="nav-link" href="/"><span>◫</span> Overview</a>
+          <a class="nav-link" href="/system-monitor.html"><span>▤</span> System Monitor</a>
+          <a class="nav-link" href="/media-audio.html"><span>♫</span> Media &amp; Audio</a>
+          <div class="nav-label nav-label-spaced">PRODUCTIVITY</div>
+          <a class="nav-link" href="/tasks-reminders.html"><span>✓</span> Tasks &amp; Reminders</a>
+          <a class="nav-link" href="/notes-ideas.html"><span>▧</span> Notes &amp; Ideas</a>
+          <a class="nav-link" href="/calendar-events.html"><span>▦</span> Calendar &amp; Events</a>
+          <a class="nav-link active" href="/timers-focus.html"><span>◷</span> Timers &amp; Focus</a>
+        </nav>
+      </div>
+      <div class="workstation-card"><div class="workstation-icon">⌘</div><div class="workstation-details"><strong>WORKSTATION</strong><span>Timers &amp; focus</span></div></div>
+    </aside>
+
+    <div class="workspace">
+      <nav class="mobile-nav" aria-label="Dashboard sections">
+        <a href="/">Overview</a><a href="/system-monitor.html">System</a><a href="/media-audio.html">Media</a>
+        <a href="/tasks-reminders.html">Tasks</a><a href="/notes-ideas.html">Notes</a>
+        <a href="/calendar-events.html">Calendar</a><a class="active" href="/timers-focus.html">Timers</a>
+      </nav>
+      <header class="page-header">
+        <div><h1>Timers &amp; Focus</h1><p>Run a persistent focus countdown, studio timers, and review completed focus time.</p></div>
+        <div class="header-actions">
+          <span id="connection" class="connection-pill connecting">CONNECTING</span>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode"><span id="theme-icon" aria-hidden="true">☼</span><span id="theme-label">Light mode</span></button>
+        </div>
+      </header>
+
+      <main class="productivity-page">
+        <div class="productivity-grid timer-layout">
+          <section class="productivity-card focus-card">
+            <header class="productivity-card-header">
+              <div><h2>Pomodoro Focus</h2><span id="focus-state" class="productivity-muted">Ready when you are</span></div>
+            </header>
+            <div class="timer-presets" role="group" aria-label="Focus duration">
+              <button class="timer-preset active" type="button" data-focus-minutes="25">25 min</button>
+              <button class="timer-preset" type="button" data-focus-minutes="45">45 min</button>
+              <button class="timer-preset" type="button" data-focus-minutes="15">15 min</button>
+              <button class="timer-preset" type="button" data-focus-minutes="5">5 min</button>
+            </div>
+            <div class="timer-readout">
+              <strong id="focus-display">25:00</strong>
+              <span>Timer state is saved on the workstation.</span>
+            </div>
+            <div class="timer-controls">
+              <button id="focus-toggle" class="productivity-button" type="button">Start focus</button>
+              <button id="focus-reset" class="productivity-button secondary" type="button">Reset</button>
+            </div>
+            <p id="timer-message" class="productivity-status" aria-live="polite"></p>
+            <div class="productivity-card-header" style="margin-top:22px">
+              <h2>Focus &amp; Code Time</h2>
+              <span id="focus-week-total" class="productivity-count">0 min this week</span>
+            </div>
+            <div id="focus-chart" class="focus-chart" aria-label="Completed focus minutes this week"></div>
+          </section>
+
+          <section class="productivity-card studio-card">
+            <header class="productivity-card-header">
+              <div><h2>Studio Timers</h2><span id="studio-timer-count" class="productivity-muted">Loading timers…</span></div>
+            </header>
+            <div id="studio-timer-list" class="productivity-list" aria-live="polite"><p class="empty-state">Loading timers…</p></div>
+            <form id="studio-timer-form" class="productivity-form">
+              <label>Timer name<input id="studio-timer-title" type="text" maxlength="200" placeholder="Tea steep, render…" required></label>
+              <label>Minutes<input id="studio-timer-minutes" type="number" min="1" max="1440" value="10" required></label>
+              <button type="submit">Start timer</button>
+            </form>
+          </section>
+        </div>
+      </main>
+      <footer class="page-footer">Timers continue on the backend if this page is closed. Focus totals include completed focus timers.</footer>
+    </div>
+  </div>
+  <script src="/vendor/socket.io.js"></script>
+  <script src="/productivity-common.js"></script>
+  <script src="/timers-focus.js"></script>
+</body>
+</html>

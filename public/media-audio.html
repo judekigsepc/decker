@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1d100c">
+  <title>Terracotta Desk — Media &amp; Audio</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/detail-screens.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-row"><div class="brand-mark" aria-hidden="true">T</div><span class="brand-name">Terracotta</span><span id="sidebar-status-dot" class="status-dot" title="Connecting"></span></div>
+        <nav class="nav-groups" aria-label="Dashboard navigation">
+          <div class="nav-label">CONSOLE</div>
+          <a class="nav-link" href="/"><span>◫</span> Overview</a>
+          <a class="nav-link" href="/system-monitor.html"><span>▤</span> System Monitor</a>
+          <a class="nav-link active" href="/media-audio.html"><span>♫</span> Media &amp; Audio</a>
+          <div class="nav-label nav-label-spaced">PRODUCTIVITY</div>
+          <a class="nav-link" href="/tasks-reminders.html"><span>✓</span> Tasks</a>
+          <a class="nav-link" href="/notes-ideas.html"><span>▧</span> Notes</a>
+          <a class="nav-link" href="/calendar-events.html"><span>▦</span> Calendar</a>
+          <a class="nav-link" href="/timers-focus.html"><span>◷</span> Timers</a>
+        </nav>
+      </div>
+      <div class="workstation-card"><div class="workstation-icon">⌘</div><div class="workstation-details"><strong>WORKSTATION</strong><span>Media &amp; audio</span></div></div>
+    </aside>
+
+    <div class="workspace">
+      <nav class="mobile-nav" aria-label="Dashboard sections">
+        <a href="/">Overview</a><a href="/system-monitor.html">System</a><a class="active" href="/media-audio.html">Media</a>
+        <a href="/tasks-reminders.html">Tasks</a><a href="/notes-ideas.html">Notes</a>
+        <a href="/calendar-events.html">Calendar</a><a href="/timers-focus.html">Timers</a>
+      </nav>
+      <header class="page-header">
+        <div><h1>Media &amp; Audio</h1><p>Playback control, live output spectrum, playlists and audio routing.</p></div>
+        <div class="header-actions">
+          <span id="connection" class="connection-pill connecting">CONNECTING</span>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode"><span id="theme-icon" aria-hidden="true">☼</span><span id="theme-label">Light mode</span></button>
+        </div>
+      </header>
+
+      <main class="media-layout">
+        <section class="media-primary detail-card">
+          <div class="media-topline">
+            <label class="media-select-label" for="player-select">PLAYBACK APP
+              <select id="player-select" disabled><option value="">Discovering MPRIS players…</option></select>
+            </label>
+            <span id="playback-status" class="media-state-pill">WAITING</span>
+          </div>
+
+          <div class="media-now-playing">
+            <div class="media-cover-wrap"><img id="media-cover" alt="Album artwork"><div id="cover-placeholder" class="media-cover-empty" aria-hidden="true">♫</div></div>
+            <div class="media-track-copy">
+              <span class="eyebrow">NOW PLAYING</span>
+              <h2 id="media-title">Nothing is playing</h2>
+              <p id="media-artist">Start an MPRIS-compatible media app</p>
+              <p id="media-album" class="media-album"></p>
+            </div>
+          </div>
+
+          <div class="spectrum-container">
+            <div class="spectrum-heading"><span>System output spectrum</span><span id="spectrum-status">Waiting for audio</span></div>
+            <div id="spectrum-bars" class="spectrum-bars" aria-label="Live audio frequency bands"></div>
+          </div>
+
+          <div>
+            <input id="track-scrubber" class="media-scrubber" type="range" min="0" max="1" value="0" step="1" aria-label="Playback position" disabled>
+            <div class="media-time-row"><span id="time-elapsed">0:00</span><span id="time-total">0:00</span></div>
+          </div>
+
+          <div class="media-controls">
+            <div class="transport-controls">
+              <button id="shuffle-button" type="button" aria-label="Toggle shuffle" disabled>⇄</button>
+              <button id="previous-button" type="button" aria-label="Previous track" disabled>◀|</button>
+              <button id="play-pause-button" class="play-control" type="button" aria-label="Play or pause" disabled>▶</button>
+              <button id="next-button" type="button" aria-label="Next track" disabled>|▶</button>
+              <button id="repeat-button" type="button" aria-label="Cycle repeat mode" disabled>↻</button>
+            </div>
+            <label class="media-volume"><span aria-hidden="true">◖</span><input id="volume-slider" type="range" min="0" max="1" value="0.5" step="0.01" aria-label="Player volume" disabled><span id="volume-value">--</span></label>
+          </div>
+          <p id="command-message" class="command-message" aria-live="polite"></p>
+        </section>
+
+        <aside class="media-secondary">
+          <section class="detail-card">
+            <header class="detail-heading"><h2>Playlists</h2><span id="playlist-count" class="detail-meta">Player library</span></header>
+            <div id="playlist-list" class="playlist-list"><p class="empty-state">Choose a player to check for playlists.</p></div>
+          </section>
+          <section class="detail-card">
+            <header class="detail-heading"><h2>Up Next</h2><span class="detail-meta">MPRIS queue preview</span></header>
+            <div id="next-up" class="queue-list"><p class="empty-state">Waiting for player queue</p></div>
+          </section>
+          <section class="detail-card">
+            <header class="detail-heading"><h2>Audio Output</h2><span class="detail-meta">Workstation default</span></header>
+            <div class="output-select-row">
+              <label for="output-select">OUTPUT DEVICE
+                <select id="output-select" disabled><option value="">Discovering outputs…</option></select>
+              </label>
+            </div>
+            <p class="sensor-note">Selecting an output changes the workstation default and moves active audio streams when supported.</p>
+            <p id="output-message" class="command-message" aria-live="polite"></p>
+          </section>
+        </aside>
+      </main>
+      <footer class="page-footer">The visualizer analyzes the workstation’s default audio monitor locally; no audio is recorded or sent to the browser.</footer>
+    </div>
+  </div>
+  <script src="/vendor/socket.io.js"></script>
+  <script src="/media-audio.js"></script>
+</body>
+</html>

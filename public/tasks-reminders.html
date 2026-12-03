@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1d100c">
+  <title>Terracotta Desk — Tasks &amp; Reminders</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/productivity.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-row"><div class="brand-mark" aria-hidden="true">T</div><span class="brand-name">Terracotta</span><span id="sidebar-status-dot" class="status-dot" title="Connecting"></span></div>
+        <nav class="nav-groups" aria-label="Dashboard navigation">
+          <div class="nav-label">CONSOLE</div>
+          <a class="nav-link" href="/"><span>◫</span> Overview</a>
+          <a class="nav-link" href="/system-monitor.html"><span>▤</span> System Monitor</a>
+          <a class="nav-link" href="/media-audio.html"><span>♫</span> Media &amp; Audio</a>
+          <div class="nav-label nav-label-spaced">PRODUCTIVITY</div>
+          <a class="nav-link active" href="/tasks-reminders.html"><span>✓</span> Tasks &amp; Reminders</a>
+          <a class="nav-link" href="/notes-ideas.html"><span>▧</span> Notes &amp; Ideas</a>
+          <a class="nav-link" href="/calendar-events.html"><span>▦</span> Calendar &amp; Events</a>
+          <a class="nav-link" href="/timers-focus.html"><span>◷</span> Timers &amp; Focus</a>
+        </nav>
+      </div>
+      <div class="workstation-card"><div class="workstation-icon">⌘</div><div class="workstation-details"><strong>WORKSTATION</strong><span>Tasks &amp; reminders</span></div></div>
+    </aside>
+
+    <div class="workspace">
+      <nav class="mobile-nav" aria-label="Dashboard sections">
+        <a href="/">Overview</a><a href="/system-monitor.html">System</a><a href="/media-audio.html">Media</a>
+        <a class="active" href="/tasks-reminders.html">Tasks</a><a href="/notes-ideas.html">Notes</a>
+        <a href="/calendar-events.html">Calendar</a><a href="/timers-focus.html">Timers</a>
+      </nav>
+      <header class="page-header">
+        <div><h1>Tasks &amp; Reminders</h1><p>Keep today’s work and time-sensitive prompts in one place.</p></div>
+        <div class="header-actions">
+          <span id="connection" class="connection-pill connecting">CONNECTING</span>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode"><span id="theme-icon" aria-hidden="true">☼</span><span id="theme-label">Light mode</span></button>
+        </div>
+      </header>
+
+      <main class="productivity-page">
+        <div class="productivity-grid task-layout">
+          <section class="productivity-card">
+            <header class="productivity-card-header">
+              <div><h2>Today’s Tasks</h2><span id="task-count" class="productivity-muted">Loading tasks…</span></div>
+              <div class="task-filters" role="group" aria-label="Filter tasks">
+                <button class="filter-button active" type="button" data-task-filter="all">All</button>
+                <button class="filter-button" type="button" data-task-filter="open">Open</button>
+                <button class="filter-button" type="button" data-task-filter="done">Done</button>
+              </div>
+            </header>
+            <div id="task-list" class="productivity-list" aria-live="polite"><p class="empty-state">Loading tasks…</p></div>
+            <form id="new-task-form" class="productivity-form">
+              <label>Task<input id="new-task-title" type="text" maxlength="200" placeholder="Add a task…" required></label>
+              <label>Category<select id="new-task-category"><option>Studio</option><option>Personal</option></select></label>
+              <label>Due date<input id="new-task-date" type="date"></label>
+              <label>Time<input id="new-task-time" type="time"></label>
+              <button type="submit">Add task</button>
+            </form>
+            <p id="task-message" class="productivity-status" aria-live="polite"></p>
+          </section>
+
+          <section class="productivity-card">
+            <header class="productivity-card-header">
+              <div><h2>Timed Reminders</h2><span id="reminder-count" class="productivity-muted">Loading reminders…</span></div>
+            </header>
+            <div id="reminder-list" class="productivity-list" aria-live="polite"><p class="empty-state">Loading reminders…</p></div>
+            <form id="reminder-form" class="productivity-form">
+              <label>Reminder<input id="reminder-title" type="text" maxlength="200" placeholder="What should I remind you?" required></label>
+              <label>Details<input id="reminder-details" type="text" maxlength="2000" placeholder="Optional details"></label>
+              <label>Date<input id="reminder-date" type="date" required></label>
+              <label>Time<input id="reminder-time" type="time" required></label>
+              <button type="submit">Schedule reminder</button>
+            </form>
+            <p id="reminder-message" class="productivity-status" aria-live="polite">Reminders fire here while the workstation backend is running.</p>
+          </section>
+        </div>
+      </main>
+      <footer class="page-footer">Tasks and reminders are saved to this workstation’s SQLite database.</footer>
+    </div>
+  </div>
+  <script src="/vendor/socket.io.js"></script>
+  <script src="/productivity-common.js"></script>
+  <script src="/tasks-reminders.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1d100c">
+  <title>Terracotta Desk — Calendar &amp; Events</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/productivity.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-row"><div class="brand-mark" aria-hidden="true">T</div><span class="brand-name">Terracotta</span><span id="sidebar-status-dot" class="status-dot" title="Connecting"></span></div>
+        <nav class="nav-groups" aria-label="Dashboard navigation">
+          <div class="nav-label">CONSOLE</div>
+          <a class="nav-link" href="/"><span>◫</span> Overview</a>
+          <a class="nav-link" href="/system-monitor.html"><span>▤</span> System Monitor</a>
+          <a class="nav-link" href="/media-audio.html"><span>♫</span> Media &amp; Audio</a>
+          <div class="nav-label nav-label-spaced">PRODUCTIVITY</div>
+          <a class="nav-link" href="/tasks-reminders.html"><span>✓</span> Tasks &amp; Reminders</a>
+          <a class="nav-link" href="/notes-ideas.html"><span>▧</span> Notes &amp; Ideas</a>
+          <a class="nav-link active" href="/calendar-events.html"><span>▦</span> Calendar &amp; Events</a>
+          <a class="nav-link" href="/timers-focus.html"><span>◷</span> Timers &amp; Focus</a>
+        </nav>
+      </div>
+      <div class="workstation-card"><div class="workstation-icon">⌘</div><div class="workstation-details"><strong>WORKSTATION</strong><span>Calendar &amp; events</span></div></div>
+    </aside>
+
+    <div class="workspace">
+      <nav class="mobile-nav" aria-label="Dashboard sections">
+        <a href="/">Overview</a><a href="/system-monitor.html">System</a><a href="/media-audio.html">Media</a>
+        <a href="/tasks-reminders.html">Tasks</a><a href="/notes-ideas.html">Notes</a>
+        <a class="active" href="/calendar-events.html">Calendar</a><a href="/timers-focus.html">Timers</a>
+      </nav>
+      <header class="page-header">
+        <div><h1>Calendar &amp; Events</h1><p>Plan your studio sessions and see what’s coming up.</p></div>
+        <div class="header-actions">
+          <span id="connection" class="connection-pill connecting">CONNECTING</span>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode"><span id="theme-icon" aria-hidden="true">☼</span><span id="theme-label">Light mode</span></button>
+        </div>
+      </header>
+
+      <main class="productivity-page">
+        <div class="productivity-grid calendar-layout">
+          <section class="productivity-card calendar-card">
+            <div class="calendar-toolbar">
+              <button id="month-previous" class="productivity-small-button" type="button" aria-label="Previous month">‹</button>
+              <strong id="month-label">Loading calendar…</strong>
+              <button id="month-next" class="productivity-small-button" type="button" aria-label="Next month">›</button>
+              <button id="month-today" class="productivity-small-button" type="button">Today</button>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div id="calendar-days" class="calendar-days" role="grid" aria-label="Month dates"></div>
+            <p id="calendar-message" class="productivity-status" aria-live="polite"></p>
+          </section>
+
+          <section class="productivity-card events-card">
+            <header class="productivity-card-header">
+              <div><h2 id="selected-date-label">Events</h2><span id="event-count" class="productivity-muted">Loading events…</span></div>
+              <button id="new-event" class="productivity-button" type="button">+ Event</button>
+            </header>
+            <div id="event-list" class="productivity-list" aria-live="polite"><p class="empty-state">Loading events…</p></div>
+            <form id="event-form" class="productivity-form event-form">
+              <input id="event-id" type="hidden">
+              <label>Title<input id="event-title" type="text" maxlength="200" required></label>
+              <label>Location<input id="event-location" type="text" maxlength="200"></label>
+              <label>Date<input id="event-start-date" type="date" required></label>
+              <label>Starts<input id="event-start-time" type="time" required></label>
+              <label>Ends date<input id="event-end-date" type="date" required></label>
+              <label>Ends<input id="event-end-time" type="time" required></label>
+              <label>Description<textarea id="event-description" maxlength="2000"></textarea></label>
+              <label><span>All day</span><input id="event-all-day" type="checkbox"></label>
+              <button id="save-event" type="submit">Save event</button>
+              <button id="cancel-event" class="productivity-button secondary" type="button">Cancel</button>
+              <button id="delete-event" class="productivity-small-button" type="button" hidden>Delete</button>
+            </form>
+          </section>
+        </div>
+      </main>
+      <footer class="page-footer">Events are stored in the local SQLite database. Times use this device’s local timezone.</footer>
+    </div>
+  </div>
+  <script src="/vendor/socket.io.js"></script>
+  <script src="/productivity-common.js"></script>
+  <script src="/calendar-events.js"></script>
+</body>
+</html>

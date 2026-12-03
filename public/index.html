@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1d100c">
+  <title>Terracotta Desk — Command Center</title>
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">T</div>
+          <span class="brand-name">Terracotta</span>
+          <span id="sidebar-status-dot" class="status-dot" title="Connecting"></span>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="module-search" type="search" placeholder="Search module..." aria-label="Search module">
+        </label>
+        <nav class="nav-groups" aria-label="Dashboard navigation">
+          <div class="nav-label">CONSOLE</div>
+          <a class="nav-link active" href="#sec-overview"><span>◫</span> Overview</a>
+          <a class="nav-link" href="/system-monitor.html"><span>▤</span> System Monitor</a>
+          <a class="nav-link" href="/media-audio.html"><span>♫</span> Media &amp; Audio</a>
+          <div class="nav-label nav-label-spaced">PRODUCTIVITY</div>
+          <a class="nav-link" href="/tasks-reminders.html"><span>✓</span> Tasks</a>
+          <a class="nav-link" href="/notes-ideas.html"><span>▧</span> Notes</a>
+          <a class="nav-link" href="/calendar-events.html"><span>▦</span> Calendar</a>
+          <a class="nav-link" href="/timers-focus.html"><span>◷</span> Timers</a>
+        </nav>
+      </div>
+      <div class="workstation-card">
+        <div class="workstation-icon">⌘</div>
+        <div class="workstation-details">
+          <strong id="workstation-name">WORKSTATION</strong>
+          <span id="workstation-address">Same network</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <nav class="mobile-nav" aria-label="Dashboard sections">
+        <a class="active" href="#sec-overview">Overview</a>
+        <a href="/system-monitor.html">System</a>
+        <a href="/media-audio.html">Media</a>
+        <a href="/tasks-reminders.html">Tasks</a>
+        <a href="/notes-ideas.html">Notes</a>
+        <a href="/calendar-events.html">Calendar</a>
+        <a href="/timers-focus.html">Timers</a>
+      </nav>
+
+      <header id="sec-overview" class="page-header">
+        <div>
+          <h1>Command Center</h1>
+          <p>System telemetry, media console, and daily desk focus.</p>
+        </div>
+        <div class="header-actions">
+          <span id="connection" class="connection-pill connecting">CONNECTING</span>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">
+            <span id="theme-icon" aria-hidden="true">☼</span>
+            <span id="theme-label">Light mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="bento-grid">
+        <article class="card clock-card" data-search="clock date time">
+          <div class="date-banner">
+            <div class="date-day" id="date-day">--</div>
+            <div>
+              <h2 id="date-weekday">Today</h2>
+              <p id="date-caption">Loading date</p>
+            </div>
+          </div>
+          <div class="clock-bottom">
+            <div>
+              <p class="eyebrow">LOCAL TIME</p>
+              <div class="clock-readout">
+                <span id="clock-hm">--:--</span><span id="clock-seconds">--</span>
+              </div>
+            </div>
+            <span id="clock-period" class="clock-period">--</span>
+          </div>
+        </article>
+
+        <article class="card calendar-card" id="sec-calendar" data-search="calendar events date">
+          <header class="card-heading">
+            <div class="heading-title"><span class="heading-icon">▦</span><h2>Mini Calendar</h2></div>
+            <span id="calendar-month" class="subtle-label">--</span>
+          </header>
+          <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+          </div>
+          <div id="calendar-days" class="calendar-grid calendar-days"></div>
+          <a class="detail-link" href="/calendar-events.html">Open full calendar →</a>
+        </article>
+
+        <article class="card timer-card" id="sec-timers" data-search="timer focus">
+          <header class="card-heading timer-heading">
+            <div class="heading-title"><span class="heading-icon accent-icon">◷</span><h2>Focus Timer</h2></div>
+            <div class="timer-presets">
+              <button type="button" data-timer-mins="25" class="timer-preset selected">25m</button>
+              <button type="button" data-timer-mins="15" class="timer-preset">15m</button>
+              <button type="button" data-timer-mins="5" class="timer-preset">5m</button>
+            </div>
+          </header>
+          <div class="timer-main">
+            <span id="timer-display" class="timer-display">25:00</span>
+            <div class="timer-actions">
+              <button id="timer-toggle" class="button-primary" type="button">Start</button>
+              <button id="timer-reset" class="icon-button" type="button" aria-label="Reset timer">↻</button>
+            </div>
+          </div>
+          <div class="focus-summary">
+            <div class="placeholder-row"><span>Focus &amp; code time</span><strong id="focus-week-summary">Not tracked yet</strong></div>
+            <div id="overview-focus-bars" class="focus-bars" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </article>
+
+        <article class="card system-card" id="sec-system" data-search="system cpu gpu ram memory network storage fans">
+          <header class="card-heading">
+            <div class="heading-title"><span class="heading-icon">▤</span><h2>System Monitor</h2></div>
+            <span id="system-updated" class="subtle-label">Waiting for data</span>
+          </header>
+          <div class="system-metrics">
+            <div class="system-metric"><span>CPU LOAD</span><strong id="cpu-load">--</strong></div>
+            <div class="system-metric"><span>GPU</span><strong id="gpu-load">--</strong><small id="gpu-name">Waiting for telemetry</small></div>
+            <div class="system-metric"><span>ACTIVE RAM</span><strong id="memory-used">--</strong><small id="memory-total">-- total</small></div>
+            <div class="system-metric"><span>NETWORK RX / TX</span><strong id="network-rates">-- / --</strong><small id="network-interfaces">Waiting for interfaces</small></div>
+          </div>
+          <div class="system-placeholders">
+            <div class="placeholder-block">
+              <div class="placeholder-row"><span>Storage</span><span id="storage-preview">Waiting for data</span></div>
+              <div class="placeholder-track"><i id="storage-preview-bar"></i></div>
+            </div>
+            <div class="placeholder-block">
+              <div class="placeholder-row"><span>CPU temperature</span><span id="temperature-preview">Waiting for data</span></div>
+              <div class="placeholder-track"><i id="temperature-preview-bar"></i></div>
+            </div>
+          </div>
+          <a class="detail-link" href="/system-monitor.html">Open detailed system monitor →</a>
+        </article>
+
+        <article class="card media-card" id="sec-media" data-search="media audio player music playback volume">
+          <div class="media-main">
+            <header class="card-heading media-heading">
+              <div class="player-select-wrap">
+                <label for="player-select">PLAYBACK SOURCE</label>
+                <select id="player-select" disabled>
+                  <option value="">Discovering players…</option>
+                </select>
+              </div>
+              <span id="playback-status" class="playback-status">WAITING</span>
+            </header>
+            <div class="now-playing">
+              <div class="artwork-wrap">
+                <img id="media-cover" alt="Album artwork">
+                <div id="cover-placeholder" class="cover-placeholder"><span>♫</span>NO ARTWORK</div>
+              </div>
+              <div class="track-copy">
+                <span class="eyebrow">NOW PLAYING</span>
+                <h2 id="media-title">Nothing is playing</h2>
+                <p id="media-artist">Start an MPRIS-compatible player</p>
+                <p id="media-album" class="media-album"></p>
+              </div>
+            </div>
+            <div class="scrubber-block">
+              <input id="track-scrubber" type="range" min="0" max="1" value="0" step="1" aria-label="Playback position" disabled>
+              <div class="time-row"><span id="time-elapsed">0:00</span><span id="time-total">0:00</span></div>
+            </div>
+            <div class="transport-row">
+              <div class="transport-controls">
+                <button id="previous-button" class="transport-button" type="button" aria-label="Previous track" disabled>◀|</button>
+                <button id="play-pause-button" class="transport-button play-button" type="button" aria-label="Play or pause" disabled>▶</button>
+                <button id="next-button" class="transport-button" type="button" aria-label="Next track" disabled>|▶</button>
+              </div>
+              <label class="volume-control">
+                <span aria-hidden="true">◖</span>
+                <input id="volume-slider" type="range" min="0" max="1" value="0.5" step="0.01" aria-label="Player volume" disabled>
+                <span id="volume-value">--</span>
+              </label>
+            </div>
+            <div id="command-message" class="command-message" aria-live="polite"></div>
+          </div>
+
+          <div class="media-side">
+            <div>
+              <div class="side-heading"><h3>Up next</h3><span class="subtle-label">PLAYER QUEUE</span></div>
+              <div id="next-up" class="queue-list"><p class="placeholder-note">Waiting for player</p></div>
+            </div>
+            <div class="visualizer">
+              <div class="side-heading"><h3>Visualizer</h3><span id="visualizer-status" class="soon-tag">WAITING</span></div>
+              <div class="visualizer-bars" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <p>Live output-spectrum capture is available in the full media console.</p>
+            </div>
+            <div class="output-placeholder">
+              <div class="side-heading"><h3>Audio output</h3><span class="soon-tag">OPEN CONSOLE</span></div>
+              <p>Choose an actual workstation output device in the full media console.</p>
+            </div>
+            <a class="detail-link" href="/media-audio.html">Open full media console →</a>
+          </div>
+        </article>
+
+        <article class="card placeholder-card" data-search="tasks reminders todo">
+          <header class="card-heading"><div class="heading-title"><span class="heading-icon">✓</span><h2>Tasks &amp; Reminders</h2></div><span id="overview-task-count" class="soon-tag">LOADING</span></header>
+          <div id="overview-task-preview" class="placeholder-preview"><span>Loading tasks…</span></div>
+          <a class="detail-link" href="/tasks-reminders.html">Manage tasks &amp; reminders →</a>
+        </article>
+
+        <article class="card placeholder-card events-card" data-search="events calendar schedule">
+          <header class="card-heading"><div class="heading-title"><span class="heading-icon">▣</span><h2>Today’s Events</h2></div><span id="overview-event-count" class="soon-tag">LOADING</span></header>
+          <div id="overview-event-preview" class="event-preview">Loading today’s schedule…</div>
+          <a class="detail-link" href="/calendar-events.html">Open calendar →</a>
+        </article>
+
+        <article class="card placeholder-card notes-card" data-search="notes clipboard">
+          <header class="card-heading"><div class="heading-title"><span class="heading-icon">▧</span><h2>Quick Notes</h2></div><span id="overview-note-count" class="soon-tag">LOADING</span></header>
+          <div id="overview-note-preview" class="event-preview">Loading notes…</div>
+          <a class="detail-link" href="/notes-ideas.html">Open notes →</a>
+        </article>
+      </main>
+      <footer class="page-footer">A quiet second screen for your workstation.</footer>
+    </div>
+  </div>
+
+  <script src="/vendor/socket.io.js"></script>
+  <script src="/dashboard.js"></script>
+</body>
+</html>
